@@ -1,0 +1,6 @@
+{
+  "name": "MS Delivery",
+  "description": "نظام MS Delivery لإدارة شركة التوصيل في الأردن: إدخال طلبات التاجر واستيراد شيت إكسل مع رمز QR إلزامي لكل طلب، فرز المستودع حسب المحافظات، سائقو المرحلتين، نظام مالي ومحاسبي مخصص، وصلاحيات المستخدمين من الإدارة.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

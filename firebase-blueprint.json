@@ -1,0 +1,290 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Signed-in user profile and active workspace reference",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "displayName": { "type": "string" },
+        "email": { "type": "string" },
+        "activeWorkspaceId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "displayName", "activeWorkspaceId", "createdAt", "updatedAt"]
+    },
+    "Workspace": {
+      "title": "Workspace",
+      "description": "MS Delivery shared company workspace with Jordan pricing & commission settings and authorized team emails",
+      "type": "object",
+      "properties": {
+        "workspaceId": { "type": "string" },
+        "companyName": { "type": "string" },
+        "ownerUid": { "type": "string" },
+        "ownerEmail": { "type": "string" },
+        "authorizedEmails": { "type": "array" },
+        "commissionMode": { "type": "string", "enum": ["FIXED", "PERCENTAGE"] },
+        "defaultDeliveryFee": { "type": "number" },
+        "defaultPickupCommission": { "type": "number" },
+        "defaultDriverCommission": { "type": "number" },
+        "pickupRatePercent": { "type": "number" },
+        "deliveryRatePercent": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "workspaceId", "companyName", "ownerUid", "ownerEmail", "authorizedEmails",
+        "commissionMode", "defaultDeliveryFee", "defaultPickupCommission", "defaultDriverCommission",
+        "pickupRatePercent", "deliveryRatePercent", "createdAt", "updatedAt"
+      ]
+    },
+    "WorkspaceMember": {
+      "title": "WorkspaceMember",
+      "description": "Admin-assigned user role and granular permissions inside MS Delivery",
+      "type": "object",
+      "properties": {
+        "workspaceId": { "type": "string" },
+        "ownerUid": { "type": "string" },
+        "authorizedEmails": { "type": "array" },
+        "memberEmail": { "type": "string" },
+        "memberUid": { "type": "string" },
+        "displayName": { "type": "string" },
+        "phone": { "type": "string" },
+        "role": { "type": "string", "enum": ["ADMIN", "MERCHANT", "WAREHOUSE", "DRIVER", "ACCOUNTANT"] },
+        "permissions": { "type": "array" },
+        "assignedGovernorate": { "type": "string" },
+        "active": { "type": "boolean" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "workspaceId", "ownerUid", "authorizedEmails", "memberEmail", "displayName",
+        "phone", "role", "permissions", "active", "createdAt", "updatedAt"
+      ]
+    },
+    "JoinRequest": {
+      "title": "JoinRequest",
+      "description": "Access request submitted by a signed-in user awaiting Admin permission grant",
+      "type": "object",
+      "properties": {
+        "workspaceId": { "type": "string" },
+        "requesterUid": { "type": "string" },
+        "requesterEmail": { "type": "string" },
+        "displayName": { "type": "string" },
+        "requestedRole": { "type": "string", "enum": ["ADMIN", "MERCHANT", "WAREHOUSE", "DRIVER", "ACCOUNTANT"] },
+        "note": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING", "APPROVED", "REJECTED"] },
+        "authorizedEmails": { "type": "array" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "workspaceId", "requesterUid", "requesterEmail", "displayName",
+        "requestedRole", "note", "status", "authorizedEmails", "createdAt", "updatedAt"
+      ]
+    },
+    "DeliveryOrder": {
+      "title": "DeliveryOrder",
+      "description": "Jordan parcel delivery order with QR code verification, Excel batch import tracking, and custom commissions",
+      "type": "object",
+      "properties": {
+        "workspaceId": { "type": "string" },
+        "ownerUid": { "type": "string" },
+        "authorizedEmails": { "type": "array" },
+        "createdByUid": { "type": "string" },
+        "trackingCode": { "type": "string" },
+        "qrCode": { "type": "string" },
+        "qrVerified": { "type": "boolean" },
+        "importSource": { "type": "string", "enum": ["MANUAL", "EXCEL_SHEET"] },
+        "importBatchId": { "type": "string" },
+        "merchantName": { "type": "string" },
+        "merchantPhone": { "type": "string" },
+        "customerName": { "type": "string" },
+        "customerPhone": { "type": "string" },
+        "governorate": { "type": "string" },
+        "region": { "type": "string" },
+        "address": { "type": "string" },
+        "parcelDetails": { "type": "string" },
+        "weightKg": { "type": "number" },
+        "codAmount": { "type": "number" },
+        "deliveryFee": { "type": "number" },
+        "pickupCommission": { "type": "number" },
+        "driverCommission": { "type": "number" },
+        "status": {
+          "type": "string",
+          "enum": [
+            "CREATED", "PICKUP_ASSIGNED", "PICKED_UP_FROM_MERCHANT",
+            "AT_WAREHOUSE", "SORTED_BY_ZONE", "DELIVERY_ASSIGNED",
+            "OUT_FOR_DELIVERY", "DELIVERED", "RETURNED", "CANCELLED"
+          ]
+        },
+        "pickupDriverId": { "type": "string" },
+        "pickupDriverName": { "type": "string" },
+        "driverId": { "type": "string" },
+        "driverName": { "type": "string" },
+        "warehouseId": { "type": "string" },
+        "warehouseName": { "type": "string" },
+        "pickupLat": { "type": "number" },
+        "pickupLng": { "type": "number" },
+        "dropoffLat": { "type": "number" },
+        "dropoffLng": { "type": "number" },
+        "currentLat": { "type": "number" },
+        "currentLng": { "type": "number" },
+        "codCollected": { "type": "boolean" },
+        "merchantSettled": { "type": "boolean" },
+        "notes": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "workspaceId", "ownerUid", "authorizedEmails", "createdByUid",
+        "trackingCode", "qrCode", "qrVerified", "importSource",
+        "merchantName", "merchantPhone", "customerName", "customerPhone",
+        "governorate", "region", "address", "parcelDetails",
+        "weightKg", "codAmount", "deliveryFee", "pickupCommission", "driverCommission", "status",
+        "pickupLat", "pickupLng", "dropoffLat", "dropoffLng", "currentLat", "currentLng",
+        "codCollected", "merchantSettled", "createdAt", "updatedAt"
+      ]
+    },
+    "TrackingEvent": {
+      "title": "TrackingEvent",
+      "description": "Immutable tracking milestone in order lifecycle",
+      "type": "object",
+      "properties": {
+        "workspaceId": { "type": "string" },
+        "ownerUid": { "type": "string" },
+        "authorizedEmails": { "type": "array" },
+        "orderId": { "type": "string" },
+        "status": { "type": "string" },
+        "title": { "type": "string" },
+        "description": { "type": "string" },
+        "actorRole": { "type": "string", "enum": ["MERCHANT", "WAREHOUSE", "ADMIN", "DRIVER", "ACCOUNTANT"] },
+        "locationLabel": { "type": "string" },
+        "lat": { "type": "number" },
+        "lng": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["workspaceId", "ownerUid", "authorizedEmails", "orderId", "status", "title", "description", "actorRole", "locationLabel", "lat", "lng", "createdAt"]
+    },
+    "Driver": {
+      "title": "Driver",
+      "description": "Fleet driver assigned to Stage 1 pickup, Stage 2 regional delivery in Jordan, or both",
+      "type": "object",
+      "properties": {
+        "workspaceId": { "type": "string" },
+        "ownerUid": { "type": "string" },
+        "authorizedEmails": { "type": "array" },
+        "name": { "type": "string" },
+        "phone": { "type": "string" },
+        "driverType": { "type": "string", "enum": ["PICKUP", "DELIVERY", "BOTH"] },
+        "governorate": { "type": "string" },
+        "assignedZone": { "type": "string" },
+        "vehicleType": { "type": "string", "enum": ["VAN", "MOTORCYCLE", "CAR", "TRUCK"] },
+        "vehiclePlate": { "type": "string" },
+        "status": { "type": "string", "enum": ["AVAILABLE", "ON_ROUTE", "OFF_DUTY"] },
+        "currentLat": { "type": "number" },
+        "currentLng": { "type": "number" },
+        "activeOrdersCount": { "type": "integer" },
+        "completedOrdersCount": { "type": "integer" },
+        "walletBalance": { "type": "number" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "workspaceId", "ownerUid", "authorizedEmails", "name", "phone", "driverType", "governorate", "assignedZone",
+        "vehicleType", "vehiclePlate", "status",
+        "currentLat", "currentLng", "activeOrdersCount", "completedOrdersCount",
+        "walletBalance", "createdAt", "updatedAt"
+      ]
+    },
+    "WarehouseHub": {
+      "title": "WarehouseHub",
+      "description": "Sorting and dispatch warehouse hub in Jordan",
+      "type": "object",
+      "properties": {
+        "workspaceId": { "type": "string" },
+        "ownerUid": { "type": "string" },
+        "authorizedEmails": { "type": "array" },
+        "name": { "type": "string" },
+        "governorate": { "type": "string" },
+        "address": { "type": "string" },
+        "lat": { "type": "number" },
+        "lng": { "type": "number" },
+        "capacity": { "type": "integer" },
+        "currentParcels": { "type": "integer" },
+        "supervisorName": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "workspaceId", "ownerUid", "authorizedEmails", "name", "governorate", "address", "lat", "lng",
+        "capacity", "currentParcels", "supervisorName", "createdAt", "updatedAt"
+      ]
+    },
+    "FinancialTransaction": {
+      "title": "FinancialTransaction",
+      "description": "Financial ledger entry including user-written custom accounting records",
+      "type": "object",
+      "properties": {
+        "workspaceId": { "type": "string" },
+        "ownerUid": { "type": "string" },
+        "authorizedEmails": { "type": "array" },
+        "orderId": { "type": "string" },
+        "trackingCode": { "type": "string" },
+        "type": { "type": "string", "enum": ["COD_COLLECTION", "DELIVERY_REVENUE", "MERCHANT_PAYOUT", "DRIVER_PAYOUT", "OPERATING_EXPENSE", "CUSTOM_ENTRY"] },
+        "customCategory": { "type": "string" },
+        "amount": { "type": "number" },
+        "direction": { "type": "string", "enum": ["INFLOW", "OUTFLOW"] },
+        "partyName": { "type": "string" },
+        "description": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING", "SETTLED"] },
+        "createdByEmail": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "workspaceId", "ownerUid", "authorizedEmails", "type", "amount", "direction", "partyName",
+        "description", "status", "createdAt", "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profile and active workspace pointer"
+    },
+    "/workspaces/{workspaceId}": {
+      "schema": { "$ref": "#/entities/Workspace" },
+      "description": "Company workspace configuration and pricing settings"
+    },
+    "/workspaces/{workspaceId}/members/{memberId}": {
+      "schema": { "$ref": "#/entities/WorkspaceMember" },
+      "description": "Admin-managed user roles and granular permissions"
+    },
+    "/workspaces/{workspaceId}/joinRequests/{requestId}": {
+      "schema": { "$ref": "#/entities/JoinRequest" },
+      "description": "Pending access requests awaiting Admin approval"
+    },
+    "/workspaces/{workspaceId}/orders/{orderId}": {
+      "schema": { "$ref": "#/entities/DeliveryOrder" },
+      "description": "Delivery parcel orders with QR codes"
+    },
+    "/workspaces/{workspaceId}/orders/{orderId}/timeline/{eventId}": {
+      "schema": { "$ref": "#/entities/TrackingEvent" },
+      "description": "Order lifecycle tracking events"
+    },
+    "/workspaces/{workspaceId}/drivers/{driverId}": {
+      "schema": { "$ref": "#/entities/Driver" },
+      "description": "Fleet drivers"
+    },
+    "/workspaces/{workspaceId}/warehouses/{warehouseId}": {
+      "schema": { "$ref": "#/entities/WarehouseHub" },
+      "description": "Warehouse hubs"
+    },
+    "/workspaces/{workspaceId}/transactions/{transactionId}": {
+      "schema": { "$ref": "#/entities/FinancialTransaction" },
+      "description": "Financial ledger transactions"
+    }
+  }
+}
