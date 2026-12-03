@@ -52,6 +52,8 @@ import com.example.data.model.Driver
 import com.example.data.model.DriverStatus
 import com.example.data.model.OrderStatus
 import com.example.data.model.WarehouseHub
+import com.example.data.util.WhatsAppUtils
+import com.example.ui.components.WhatsAppButton
 import com.example.ui.components.EmptyStateBanner
 import com.example.ui.components.KpiMetricCard
 import com.example.ui.components.OrderSummaryCard
@@ -266,6 +268,13 @@ fun DriverScreen(
                                     }
                                 }
                                 OrderStatus.DELIVERY_ASSIGNED -> {
+                                    WhatsAppButton(
+                                        label = "إبلاغ العميل عبر واتساب",
+                                        phone = order.customerPhone,
+                                        message = WhatsAppUtils.customerStatusMessage(order),
+                                        outlined = true,
+                                        modifier = Modifier.fillMaxWidth()
+                                    )
                                     Button(
                                         onClick = { onMarkOutForDelivery(order, drv) },
                                         colors = ButtonDefaults.buttonColors(containerColor = TelemetryCyan),
@@ -276,6 +285,12 @@ fun DriverScreen(
                                     }
                                 }
                                 OrderStatus.OUT_FOR_DELIVERY -> {
+                                    WhatsAppButton(
+                                        label = "مراسلة العميل: الطرد في الطريق",
+                                        phone = order.customerPhone,
+                                        message = WhatsAppUtils.customerStatusMessage(order),
+                                        modifier = Modifier.fillMaxWidth()
+                                    )
                                     Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                                         Button(
                                             onClick = {
