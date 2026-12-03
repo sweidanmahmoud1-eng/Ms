@@ -72,6 +72,7 @@ import com.example.ui.components.QrCodeBitmapImage
 import com.example.ui.components.QrScannerDialog
 import com.example.ui.components.StatusPill
 import com.example.ui.components.VerifiedCheckBadge
+import com.example.ui.components.WhatsAppOrderContactSection
 import com.example.ui.components.formatCurrency
 import com.example.ui.components.statusColor
 import com.example.ui.theme.AlertRose
@@ -267,6 +268,8 @@ fun OrderDetailTrackingOverlay(
                         if (!order.driverName.isNullOrBlank()) {
                             DetailRow(Icons.Rounded.LocalShipping, "سائق التوصيل (المرحلة 2)", order.driverName)
                         }
+                        HorizontalDivider(color = MaterialTheme.colorScheme.outline.copy(alpha = 0.35f))
+                        WhatsAppOrderContactSection(order = order)
                     }
                 }
 
